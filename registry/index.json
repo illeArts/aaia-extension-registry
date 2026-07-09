@@ -1,6 +1,10 @@
 {
-  "version": "1",
+  "version": "2",
   "description": "AAIA Extension Registry",
+  "schemaVersion": "2026-07",
   "modules": [],
-  "plugins": []
+  "plugins": [],
+  "connectors": [],
+  "themes": [],
+  "language-packs": []
 }
