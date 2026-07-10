@@ -126,4 +126,6 @@ Diese drei Konzepte dürfen **nie vermischt** werden.
 
 ## License
 
-MIT
+Copyright (c) 2026 illeArts GmbH. All rights reserved.
+
+Reading and reference use is permitted. Forks and pull requests are allowed **solely for submitting registry entries or corrections**. Operating a competing registry, redistribution, sublicensing, and commercial reuse require written permission. See [LICENSE](LICENSE) for details.
