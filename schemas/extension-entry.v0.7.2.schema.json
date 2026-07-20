@@ -4,6 +4,7 @@
   "title": "AAIA Extension Registry Entry v0.7.2",
   "type": "object",
   "required": [
+    "contractVersion",
     "id",
     "displayName",
     "version",
@@ -13,22 +14,27 @@
     "supportedPlatforms",
     "minHostVersion"
   ],
+  "additionalProperties": false,
   "properties": {
     "contractVersion": {
-      "const": "0.7.2"
+      "const": "0.7.2",
+      "description": "Permission contract version this entry was validated against. Must be '0.7.2'."
     },
     "id": {
       "type": "string",
       "minLength": 3,
-      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)+$"
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)+$",
+      "description": "Unique extension identifier in lowercase dot/dash/underscore notation."
     },
     "displayName": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Human-readable extension name."
     },
     "version": {
       "type": "string",
-      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$",
+      "description": "Extension version in semver format."
     },
     "kind": {
       "enum": [
@@ -37,11 +43,23 @@
         "connector",
         "theme",
         "language-pack"
-      ]
+      ],
+      "description": "Extension category."
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Author or organisation name."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short description of what this extension does."
     },
     "permissions": {
       "type": "array",
       "uniqueItems": true,
+      "description": "Canonical permission IDs (contract v0.7.2) this extension requires.",
       "items": {
         "enum": [
           "duki.observe",
@@ -62,7 +80,8 @@
         "Verified",
         "Community",
         "Unverified"
-      ]
+      ],
+      "description": "Registry trust level assigned by the AAIA marketplace."
     },
     "riskLevel": {
       "enum": [
@@ -70,20 +89,36 @@
         "Medium",
         "High",
         "Critical"
-      ]
+      ],
+      "description": "Risk level based on requested permissions and origin."
     },
     "supportedPlatforms": {
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
+      "description": "Target platforms (e.g. 'windows', 'macos', 'linux', 'all').",
       "items": {
         "type": "string"
       }
     },
     "minHostVersion": {
       "type": "string",
-      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$",
+      "description": "Minimum AAIAS host version required to run this extension."
+    },
+    "minSdkPackageVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$",
+      "description": "Minimum AAIA.Shared.Contracts NuGet version (e.g. '2.2.1')."
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional URL to the extension's homepage or repository."
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier or 'Proprietary'."
     }
-  },
-  "additionalProperties": true
+  }
 }

@@ -127,3 +127,42 @@ Diese drei Konzepte dürfen **nie vermischt** werden.
 ## License
 
 MIT
+
+---
+
+## Migrationsleitfaden — Permission Contract v0.7.2
+
+Mit Vertragsversion **v0.7.2** (`contracts/permission-contract.v0.7.2.json`) wurden die kanonischen Permission-IDs verbindlich festgeschrieben.
+
+### Was sich geändert hat
+
+| Bereich | Vor v0.7.2 | Ab v0.7.2 |
+|---------|-----------|-----------|
+| Permission-IDs | inkonsistent / fehlend | 9 stabile IDs im Vertrag |
+| Schema | `additionalProperties: true` | `additionalProperties: false` |
+| `contractVersion` | optional | **Pflichtfeld** |
+| SDK-Mindestversion | — | `AAIA.Shared.Contracts >= 2.2.1` |
+| Unbekannte Permissions | toleriert | `deny` (fail-closed) |
+
+### Schritte für Extension-Autoren
+
+1. **`contractVersion: "0.7.2"`** in den Registry-Eintrag aufnehmen — das Feld ist jetzt Pflicht.
+2. **`permissions`-Array** auf die 9 kanonischen IDs prüfen (s. unten). Eigene oder veraltete IDs werden vom Schema abgelehnt.
+3. **SDK-Version** auf `AAIA.Shared.Contracts >= 2.2.1` anheben und `AaiaPermissions.V3.*`-Konstanten verwenden statt Strings.
+4. **`minSdkPackageVersion: "2.2.1"`** optional im Eintrag angeben.
+
+### Kanonische Permission-IDs (v0.7.2)
+
+```
+duki.observe    duki.analyze    duki.work       duki.communicate
+duki.admin      duki.approve
+email.read      email.reply-draft               email.send
+```
+
+### Validierung lokal ausführen
+
+```bash
+python3 scripts/validate-contracts.py
+```
+
+Gibt `OK` aus wenn contract, schema und (sofern vorhanden) registry/index.json konsistent sind. Schlägt fehl wenn ein Eintrag unbekannte Permissions oder Kinds enthält.
