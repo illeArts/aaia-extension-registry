@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contractId": "aaia.permission-mapping",
+  "contractVersion": "0.7.2",
+  "sdkPackage": "AAIA.Shared.Contracts",
+  "minimumSdkVersion": "2.2.1",
+  "unknownPermissionPolicy": "deny",
+  "permissions": [
+    "duki.observe",
+    "duki.analyze",
+    "duki.work",
+    "duki.communicate",
+    "duki.admin",
+    "duki.approve",
+    "email.read",
+    "email.reply-draft",
+    "email.send"
+  ],
+  "extensionKinds": [
+    "module",
+    "plugin",
+    "connector",
+    "theme",
+    "language-pack"
+  ],
+  "notes": [
+    "Roles, extension trust, device trust, risk levels and permissions are separate domains.",
+    "Client is a machine identity and is not a user role.",
+    "Authorization decisions remain server-owned.",
+    "Legacy entries without contractVersion remain readable but must not introduce unknown permissions."
+  ]
+}
