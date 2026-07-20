@@ -1,0 +1,20 @@
+name: Contract Validation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Validate permission contract vs schema
+        run: python3 scripts/validate-contracts.py
+
+      - name: Diff check (no uncommitted changes)
+        run: git diff --exit-code
