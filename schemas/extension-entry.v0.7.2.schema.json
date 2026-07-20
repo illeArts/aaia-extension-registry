@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aaiagent.de/schemas/extension-entry.v0.7.2.schema.json",
+  "title": "AAIA Extension Registry Entry v0.7.2",
+  "type": "object",
+  "required": [
+    "id",
+    "displayName",
+    "version",
+    "kind",
+    "author",
+    "description",
+    "supportedPlatforms",
+    "minHostVersion"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "0.7.2"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)+$"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+    },
+    "kind": {
+      "enum": [
+        "module",
+        "plugin",
+        "connector",
+        "theme",
+        "language-pack"
+      ]
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "duki.observe",
+          "duki.analyze",
+          "duki.work",
+          "duki.communicate",
+          "duki.admin",
+          "duki.approve",
+          "email.read",
+          "email.reply-draft",
+          "email.send"
+        ]
+      }
+    },
+    "trustLevel": {
+      "enum": [
+        "Official",
+        "Verified",
+        "Community",
+        "Unverified"
+      ]
+    },
+    "riskLevel": {
+      "enum": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ]
+    },
+    "supportedPlatforms": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "minHostVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+    }
+  },
+  "additionalProperties": true
+}
